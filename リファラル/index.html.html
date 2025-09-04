@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Net Referral - 最高の仲間と、最高の未来へ。</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for the new chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+
+    <style>
+        /* Base styles for the body with a subtle animated gradient background */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #0033A0 0%, #0033A0 30%, #ffffff 50%, #E60012 70%, #E60012 100%);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        /* Keyframe animation for the gradient background */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Custom utility classes for brand colors and fonts */
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .brand-blue { color: #0033A0; }
+        .brand-red { color: #E60012; }
+        .bg-brand-blue { background-color: #0033A0; }
+        .bg-brand-red { background-color: #E60012; }
+        
+        /* Hero section background image with a dark overlay for text readability */
+        .hero-bg {
+            background-image: url('https://placehold.co/1920x1080/003366/FFFFFF?text=World+Net+Inc.');
+            background-size: cover;
+            background-position: center;
+        }
+        .video-overlay {
+            background: rgba(0, 21, 51, 0.7);
+        }
+
+        /* Scroll-triggered fade-in animation styles */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Shared title styles for sections */
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+        }
+        .section-subtitle {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Interview card specific styling, including the large quote mark */
+        .interview-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .interview-card::before {
+            content: '“'; /* Large quote mark */
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-size: 150px;
+            font-family: 'Inter', sans-serif;
+            color: #0033A0;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        .interview-card-content {
+            position: relative;
+            z-index: 1;
+        }
+        .interview-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Mobile menu slide-in animation */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Smooth scroll behavior for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <div class="text-4xl font-bold font-inter text-white">
+                <a href="#">WORLD NET</a>
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <!-- ナビゲーションの順番を更新 -->
+                <a href="#culture" class="text-white hover:text-red-400 transition">CULTURE</a>
+                <a href="#credo" class="text-white hover:text-red-400 transition">OUR CREDO</a>
+                <a href="#benefits" class="text-white hover:text-red-400 transition">BENEFITS</a>
+                <a href="#business" class="text-white hover:text-red-400 transition">BUSINESS</a>
+                <a href="#interview" class="text-white hover:text-red-400 transition">INTERVIEW</a>
+                <a href="#entry" class="bg-brand-red text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">ENTRY</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-blue bg-opacity-95 z-40 md:hidden transform translate-x-full">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <!-- モバイルナビゲーションの順番を更新 -->
+            <a href="#culture" class="mobile-menu-item text-white text-2xl">CULTURE</a>
+            <a href="#credo" class="mobile-menu-item text-white text-2xl">OUR CREDO</a>
+            <a href="#benefits" class="mobile-menu-item text-white text-2xl">BENEFITS</a>
+            <a href="#business" class="mobile-menu-item text-white text-2xl">BUSINESS</a>
+            <a href="#interview" class="mobile-menu-item text-white text-2xl">INTERVIEW</a>
+            <a href="#entry" class="bg-brand-red text-white font-bold py-3 px-8 rounded-full text-xl">ENTRY</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg h-screen flex items-center justify-center text-white relative">
+            <div class="absolute inset-0 video-overlay"></div>
+            <div class="relative z-10 text-center p-6">
+                <h1 class="text-4xl md:text-6xl font-black font-inter leading-tight tracking-wider mb-4">
+                    どんな仕事をするかよりも、 <br>
+                    <span class="text-red-500">誰と働くか。</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-8">
+                    私たちは、仲間との出会いが未来を創ると信じています。 <br>
+                    あなたを推薦してくれた社員のように、ワールドネットには最高の仲間がいます。
+                </p>
+                <!-- Concept video button -->
+                <button class="bg-white text-brand-blue font-bold py-4 px-10 rounded-full text-lg hover:bg-gray-200 transition-transform transform hover:scale-105">
+                    <i class="fas fa-play mr-2"></i> CONCEPT MOVIE
+                </button>
+            </div>
+        </section>
+
+        <!-- Culture Section -->
+        <section id="culture" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="section-title text-4xl text-brand-blue">CULTURE</h2>
+                    <p class="section-subtitle text-lg text-gray-600 mt-2">成長を加速させる、ワールドネットの文化</p>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-500">
+                        「どんな仕事をするかよりも誰と働くか」—この価値観が、私たちの文化の根幹です。<br>
+                        数字が示す働きやすさと、社員一人ひとりの挑戦を後押しする風土をご紹介します。
+                    </p>
+                </div>
+                
+                <!-- グラフ表示エリア -->
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-gray-50 p-8 md:p-12 rounded-lg shadow-xl fade-in">
+                        <h3 class="text-2xl font-bold text-center mb-8 text-brand-blue">売上高・保有台数 推移</h3>
+                        <div class="relative h-96">
+                            <canvas id="revenueVehicleChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-8 md:p-12 rounded-lg shadow-xl fade-in">
+                        <h3 class="text-2xl font-bold text-center mb-8 text-brand-blue">従業員数・店舗数 推移</h3>
+                        <div class="relative h-96">
+                            <canvas id="employeeStoreChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 md:p-12 rounded-lg shadow-xl fade-in">
+                    <h3 class="text-2xl font-bold text-center mb-8 text-brand-blue">数字で見るワールドネット (2025年1月期)</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <p class="text-4xl font-extrabold brand-red">73.37<span class="text-xl ml-1">億円</span></p>
+                            <p class="text-gray-500 mt-1">売上高</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-extrabold brand-red">153<span class="text-xl ml-1">名</span></p>
+                            <p class="text-gray-500 mt-1">従業員数</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-extrabold brand-red">~5,000<span class="text-xl ml-1">台</span></p>
+                            <p class="text-gray-500 mt-1">保有台数</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-extrabold brand-red">19<span class="text-xl ml-1">店舗</span></p>
+                            <p class="text-gray-500 mt-1">店舗数</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 変更点: 新しい Credo Section の追加 -->
+        <section id="credo" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="section-title text-4xl text-brand-blue">OUR CREDO</h2>
+                    <p class="section-subtitle text-lg text-gray-600 mt-2">私たちが目指す未来と、大切にする価値観</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- MISSION -->
+                    <div class="p-8 rounded-lg shadow-lg relative bg-brand-blue text-white fade-in">
+                        <div class="flex flex-col h-full">
+                            <h3 class="font-inter text-5xl font-black opacity-30 mb-4">MISSION</h3>
+                            <h4 class="text-2xl font-bold mb-4">
+                                人々に寄り添い、<br>
+                                移動の自由と安心を支える。
+                            </h4>
+                            <p class="text-sm opacity-80 mt-auto">
+                                私たちは、モビリティ社会のリーディングカンパニーとして、人々の生活に「新しい豊かさ」と「移動の自由と安心」を提供します。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- VISION -->
+                    <div class="p-8 rounded-lg shadow-lg relative bg-white border-2 border-brand-blue fade-in" style="transition-delay: 0.1s;">
+                        <div class="flex flex-col h-full">
+                            <h3 class="font-inter text-5xl font-black text-brand-blue opacity-10 mb-4">VISION</h3>
+                            <h4 class="text-2xl font-bold mb-4 text-brand-blue">
+                                快適を、あたりまえに。<br>
+                                レンタカーの<br>
+                                日本スタンダードへ。
+                            </h4>
+                            <p class="text-sm text-gray-600 mt-auto">
+                                時代の変化を先取りした発想と地域に根差したサービスで、快適なレンタカーという新しい基準を創造し、必要とするすべての人へ届けます。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- VALUE -->
+                    <div class="p-8 rounded-lg shadow-lg relative bg-brand-red text-white fade-in" style="transition-delay: 0.2s;">
+                        <div class="flex flex-col h-full">
+                            <h3 class="font-inter text-5xl font-black opacity-30 mb-4">VALUE</h3>
+                            <h4 class="text-2xl font-bold mb-4">
+                                主体性・<br>
+                                相手ファースト・<br>
+                                チームワーク
+                            </h4>
+                            <p class="text-sm opacity-80 mt-auto">
+                                従業員一人ひとりの「主体性」、常に相手を想う「相手ファースト」、そして「チームワーク」をすべての活動の基準とし、成長を追求します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 新しい Benefits Section の追加 -->
+        <section id="benefits" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="section-title text-4xl text-brand-blue">BENEFITS</h2>
+                    <p class="section-subtitle text-lg text-gray-600 mt-2">社員を大切にする取り組み</p>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-500">
+                        私たちは、社員一人ひとりが安心して長く働けるよう、様々な福利厚生を整えています。<br>
+                        ここでは、仕事と生活のバランスを大切にするワールドネットのサポート体制をご紹介します。
+                    </p>
+                </div>
+                
+                <!-- 福利厚生のコンテンツはここに追記します -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 休暇制度 -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg fade-in border-l-4 border-brand-blue" style="transition-delay: 0s;">
+                        <div class="flex items-center mb-4">
+                            <div class="text-2xl brand-red"><i class="fas fa-calendar-alt"></i></div>
+                            <h3 class="text-xl font-bold ml-4 text-brand-blue">1. 休暇制度</h3>
+                        </div>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>会社の休日</li>
+                            <li>特別休暇</li>
+                            <li>裁判員特別休暇</li>
+                            <li>育児・介護に関する休暇等</li>
+                        </ul>
+                    </div>
+
+                    <!-- 年次有給休暇を「有給付与」に書き換え -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg fade-in border-l-4 border-brand-red" style="transition-delay: 0.1s;">
+                        <div class="flex items-center mb-4">
+                            <div class="text-2xl brand-blue"><i class="fas fa-plane-departure"></i></div>
+                            <h3 class="text-xl font-bold ml-4 text-brand-blue">2. 有給付与</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            入社初年度から付与される有給休暇で、仕事とプライベートのバランスをサポートします。（通常の有給使用以外に半休としての使用も可）
+                        </p>
+                    </div>
+                    
+                    <!-- 退職金制度 -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg fade-in border-l-4 border-brand-blue" style="transition-delay: 0.2s;">
+                        <div class="flex items-center mb-4">
+                            <div class="text-2xl brand-red"><i class="fas fa-hand-holding-usd"></i></div>
+                            <h3 class="text-xl font-bold ml-4 text-brand-blue">3. 退職金制度</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            社員が安心して長期的にキャリアを築けるよう、退職金制度を設けています。
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Section -->
+        <section id="business" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="section-title text-4xl text-brand-blue">BUSINESS</h2>
+                    <p class="section-subtitle text-lg text-gray-600 mt-2">ワールドネットが動かす、未来のモビリティ</p>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-500">
+                        私たちはレンタカー事業を核に、人々の移動を支え、豊かな社会の実現に貢献します。<br>
+                        安定した基盤の上で、新たな価値を創造し続ける私たちの事業フィールドをご紹介します。
+                    </p>
+                </div>
+
+                <!-- Main Business: Rental Car -->
+                <div class="mb-12 bg-white p-8 md:p-12 rounded-lg shadow-xl fade-in flex flex-col md:flex-row items-center border-4 border-brand-blue">
+                    <div class="md:w-1/3 text-center mb-6 md:mb-0 md:pr-8">
+                        <img src="https://worldnet.jp/img/business_01-2.jpg" alt="レンタカー事業のイメージ" class="w-full h-auto rounded-lg object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Image';">
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold text-brand-blue mb-3">レンタカー事業 (代車・観光)</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            事故や故障時の代車から、観光・ビジネスでのご利用まで、あらゆる「移動」のニーズに応えることが私たちの使命です。全国に展開する拠点と約5,000台の豊富な車両、そして何よりも迅速で丁寧な対応力で、お客様に「快適」と「安心」をあたりまえにお届けします。ワールドネットの根幹をなす事業です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Other Businesses -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Business Card 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in transition-transform transform hover:-translate-y-2" style="transition-delay: 0.1s;">
+                        <div class="text-4xl brand-red mb-4"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-brand-blue">FC本部事業</h3>
+                        <p class="text-gray-600">独自のノウハウとブランド力を活かし、FC展開を推進。関東、中部、近畿、新潟へとエリアを拡大し、共に成長するパートナーを支えます。</p>
+                    </div>
+                    <!-- Business Card 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in transition-transform transform hover:-translate-y-2" style="transition-delay: 0.2s;">
+                        <div class="text-4xl brand-red mb-4"><i class="fas fa-sync-alt"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-brand-blue">流通事業</h3>
+                        <p class="text-gray-600">使用後の高年式・高品質な車両を全国のマーケットへ。徹底した品質管理で、価値ある一台を次のオーナー様へとお届けします。</p>
+                    </div>
+                    <!-- Business Card 4 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center fade-in transition-transform transform hover:-translate-y-2" style="transition-delay: 0.3s;">
+                        <div class="text-4xl brand-red mb-4"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-brand-blue">保険事業</h3>
+                        <p class="text-gray-600">専門知識を持つスタッフが、お客様一人ひとりに最適な保険プランを提案。万が一の時も、安心のカーライフをトータルでサポートします。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Section -->
+        <section id="interview" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="section-title text-4xl text-brand-blue">INTERVIEW</h2>
+                    <p class="section-subtitle text-lg text-gray-600 mt-2">ここで働く、私たちのリアルな声</p>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-500">
+                        ワールドネットには、多様なバックグラウンドを持つ中途入社の社員が多数活躍しています。<br>
+                        彼らがなぜワールドネットを選び、今何を感じているのか。その本音に迫ります。
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Interview: Takahashi -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg fade-in interview-card">
+                        <div class="interview-card-content">
+                            <img src="https://worldnet.jp/control-panel/wp-content/uploads/2024/11/takahashi_mv_pc02.jpg" alt="高橋 邦卓さんの写真" class="interview-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Image';">
+                            <p class="brand-red font-bold text-sm mb-2">仙台営業所 所長 / 2023年入社</p>
+                            <h3 class="text-2xl font-bold my-2 text-brand-blue">高橋 邦卓</h3>
+                            <p class="text-lg font-bold text-gray-700 mb-4">お客さまの喜びの声に、成長の手応えを感じます</p>
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                代車の受注やディーラーへの営業が主な担当業務。ディーラーとの信頼関係を築き上げ、お客さまの生活に最適なご提案ができるよう心がけています。「この車にしてよかった!」と言っていただけた時は、うれしさと共に成長を実感する瞬間です。入社当初はあまり車に詳しくありませんでしたが、経験と共に知識も会話力もアップ。最適な代車をお届けできる自信につながっています。今後は管理や営業のスキルに磨きをかけて、さらに責任あるポジションを目指したいと思っています。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interview: Kikuchi -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg fade-in interview-card">
+                        <div class="interview-card-content">
+                            <p class="brand-red font-bold text-sm mb-2">仙台営業所 主任 / 2021年入社</p>
+                            <h3 class="text-2xl font-bold my-2 text-brand-blue">菊地 早紀</h3>
+                            <p class="text-lg font-bold text-gray-700 mb-4">明るく元気な対応で、会社の魅力アップにも貢献</p>
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                前職もレンタカー業界でしたが、観光ではなく日常生活を支える代車を扱うのは初めて。スピーディーに代車をお届けできるよう、手続きの不備や間違いがないよう気をつけています。保険会社やディーラーの電話対応は「明るく元気に!」がモットー。お取引先からお誉めいただくこともあり、日頃の知識が会社の評価につながることを実感しています。業務改善に有効なアイデアをボトムアップで実践しやすいのは当社の魅力。社員にもお取引先にも魅力的な会社を一緒につくっていきたいです。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Entry Section -->
+        <section id="entry" class="py-20 md:py-32 bg-brand-blue text-white">
+            <div class="container mx-auto px-6 text-center fade-in">
+                <h2 class="section-title text-4xl">ENTRY</h2>
+                <p class="section-subtitle text-lg mt-2 opacity-80">未来の仲間へ</p>
+                <p class="mt-6 max-w-3xl mx-auto text-lg leading-relaxed mb-4">
+                    ワールドネットに興味を持っていただき、ありがとうございます。
+                </p>
+                <p class="max-w-3xl mx-auto text-lg leading-relaxed mb-4">
+                    あなたを推薦してくれた社員がそうであるように、私たちもあなたとの出会いを心から楽しみにしています。
+                </p>
+                <p class="max-w-3xl mx-auto text-lg leading-relaxed mb-8">
+                    転職はまだ具体的でなくても構いません。「まずは、話だけでも聞いてみたい」その気持ちを歓迎します。
+                </p>
+                <div class="mt-10">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSewA5LCPr-743kGZLHRBqpkVUaNYkXjrLunHEA-eErQ_MWRgw/viewform?usp=header" class="bg-brand-red text-white font-bold py-4 px-12 rounded-full text-xl hover:bg-red-700 transition-transform transform hover:scale-105 inline-block">
+                        まずは話を聞いてみる
+                    </a>
+                </div>
+                <p class="mt-8 text-sm opacity-70 mb-2">
+                    上記ボタンから、カジュアル面談にお進みください。
+                </p>
+                <p class="text-sm opacity-70">
+                    面接ではなく、お互いを知るための時間です。お気軽にご応募ください。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-xl mb-2">ワールドネット株式会社</p>
+            <p class="text-sm text-gray-400">〒003-0833 北海道札幌市白石区北郷３条７丁目９−１６</p>
+            <p class="text-sm text-gray-400 mt-1">TEL: 011-886-2822</p>
+            <div class="mt-6">
+                <a href="https://worldnet.jp/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition">コーポレートサイトへ</a>
+            </div>
+            <p class="text-xs text-gray-500 mt-8">&copy; 2024 World Net Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header scroll effect: changes background on scroll
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-brand-blue', 'shadow-lg');
+                } else {
+                    header.classList.remove('bg-brand-blue', 'shadow-lg');
+                }
+            });
+
+            // Mobile menu toggle logic with slide-in/out transition
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuItems = document.querySelectorAll('.mobile-menu-item');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+            // Close mobile menu when a navigation item is clicked
+            mobileMenuItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+
+            // Scroll-triggered fade-in animation using Intersection Observer API
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+            
+            // Chart.js initialization and configuration
+
+            // Labels for both charts
+            const labels = ['2021年1月期', '2022年1月期', '2025年1月期'];
+
+            // Chart 1: Revenue and Vehicles
+            const ctx1 = document.getElementById('revenueVehicleChart').getContext('2d');
+            const revenueVehicleChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '売上高 (億円)',
+                        data: [51.12, 61.65, 73.37],
+                        backgroundColor: 'rgba(230, 0, 18, 0.7)', // brand-red
+                        yAxisID: 'y_revenue',
+                    }, {
+                        label: '保有台数 (台)',
+                        data: [3000, 3500, 5000],
+                        backgroundColor: 'rgba(107, 114, 128, 0.7)', // gray
+                        yAxisID: 'y_vehicles',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) {
+                                        if (context.dataset.label.includes('売上高')) {
+                                            label += context.parsed.y.toFixed(2) + ' 億円';
+                                        } else if (context.dataset.label.includes('保有台数')) {
+                                            label += '~' + context.parsed.y.toLocaleString('ja-JP') + ' 台';
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y_revenue: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: '売上高 (億円)' },
+                            grid: { drawOnChartArea: false },
+                            min: 0
+                        },
+                        y_vehicles: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: '保有台数 (台)' },
+                            min: 0
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Employees and Stores
+            const ctx2 = document.getElementById('employeeStoreChart').getContext('2d');
+            const employeeStoreChart = new Chart(ctx2, {
+                type: 'bar', // Change chart type to bar
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '従業員数 (名)',
+                        data: [83, 88, 153],
+                        backgroundColor: 'rgba(0, 51, 160, 0.7)', // brand-blue
+                        yAxisID: 'y_employees'
+                    }, {
+                        label: '店舗数 (店舗)',
+                        data: [11, 13, 19],
+                        borderColor: '#E60012', // brand-red
+                        backgroundColor: 'rgba(230, 0, 18, 0.2)', // brand-red with transparency
+                        tension: 0.4,
+                        type: 'line', // Set this dataset to line
+                        yAxisID: 'y_stores'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) {
+                                        if (context.dataset.label.includes('従業員数')) {
+                                            label += context.parsed.y + ' 名';
+                                        } else if (context.dataset.label.includes('店舗数')) {
+                                            label += context.parsed.y + ' 店舗';
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y_employees: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: '従業員数 (名)' },
+                             min: 0
+                        },
+                        y_stores: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: '店舗数 (店舗)' },
+                            grid: { drawOnChartArea: false },
+                            min: 0
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
